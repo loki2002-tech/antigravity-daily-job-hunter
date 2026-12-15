@@ -1,0 +1,23 @@
+# Personal candidate profile, search playbook, and workspace rules
+AGENTS.md
+profile_and_gap_analysis.md
+daily_search_playbook.md
+
+# Job trackers, reports, and daily briefings
+application_tracker.csv
+application_tracker.md
+daily_briefing_*.md
+jobs_report_*.md
+
+# Personal authored resumes & generated binaries (keep exporter script tracked)
+resumes/*.pdf
+resumes/*.docx
+resumes/*_ATS.md
+
+# Temporary files & Python artifacts
+_tmp_*
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
