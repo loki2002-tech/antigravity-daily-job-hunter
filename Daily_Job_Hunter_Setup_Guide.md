@@ -85,9 +85,9 @@ TASKS TO EXECUTE:
    - Strictly excluded tools list (zero fabrication rule)
    - Callback gap analysis (notice-period framing, experience filters, ATS keywords)
    - Top 3–5 tailored resume tracks (`CV1` through `CV4/CV5`) matched to my target roles.
-2. Generate `daily_search_playbook.md` tailored to my domain with:
-   - 70/20/10 channel strategy (Direct ATS + Founder Outreach / Niche Boards / Low-friction Portals)
-   - Reusable Google Boolean queries for Greenhouse, Lever, Ashby, Rippling, SmartRecruiters, Keka, Zoho Recruit, and Freshteam
+2. Generate `daily_search_playbook.md` (starting from `templates/daily_search_playbook.template.md` if present) tailored to your domain with:
+   - 90/10 Priority-1 channel strategy (Direct Company ATS & custom `/careers` endpoints + Direct Verified HR Outreach)
+   - Reusable Google Boolean queries for Workday, Greenhouse, Lever, Ashby, Rippling, SmartRecruiters, Keka, Zoho Recruit, Recruitee, and Freshteam
    - Morning (9:00 AM) + Evening (6:00 PM) routine and scam/fee-charging consultancy red flags.
 3. Author 4–5 distinct, 1-page-fit single-column ATS Markdown resumes (`resumes/[YourName]_CV1_<Role>_ATS.md`, etc.) with truthful bullets and quantified impact, and export crisp PDF + DOCX binaries using `resumes/export_resumes.py` (verify every PDF renders to strictly 1 page!).
 4. Initialize `application_tracker.csv` and `application_tracker.md` with columns:
@@ -438,3 +438,5 @@ Run in Google Search (`Tools → Past 24 hours` or `Past week`):
 4. **CSV Comma Hygiene:** Never put unquoted commas inside `HR Contact` or `Status` columns of `application_tracker.csv` (use `|` or `;` or `-` instead) so spreadsheet imports and parsers stay aligned at 13 columns.
 5. **100% Resume Truth Rule:** Keep your `Strictly Excluded` list updated inside `profile_and_gap_analysis.md` so every tailored PDF stays 100% honest during live technical interviews.
 6. **Zero-Fee Anti-Scam Rule:** Reject any consultancy/email asking for training fees, security deposits, paid certifications, or generic `"shortlisted"` mass promo blasts.
+7. **Batch Follow-Ups Without Gmail Query-Cost Limits (`--default-style ""`) & Post-Send Bounce Check:** When dispatching multiple in-thread follow-ups with `gmail mutate reply`, pass `--default-style ""` alongside `--md --body-file ... --include-history` so the CLI skips automatic Sent-mail style lookups that can trigger Gmail API `403 Total Query Cost` rate limits, exclude already closed/rejected/bounced threads, and run a final `gmail readonly search "from:mailer-daemon newer_than:6h"` check afterward.
+8. **Custom `/careers` Endpoint Inspection & Experience Gate Enforcement:** Don't stop at surface search snippets when a company doesn't use a standard Greenhouse/Lever URL — probe direct `/careers`, `/career`, `/current-openings`, and `/jobs` pages for embedded JSON/ATS feeds (`*.keka.com/careers/jobdetails/*`, `wday/cxs`, `hcmRestApi`, `wp-json`, `kula-job-board`, Next.js chunks) and inspect full JD text via `curl -s -L` before listing or applying.

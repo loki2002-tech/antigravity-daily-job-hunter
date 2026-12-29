@@ -83,12 +83,14 @@ Copy the starter templates into place and customize them (all of these paths are
 - **PowerShell (Windows):**
   ```powershell
   Copy-Item templates\AGENTS.template.md AGENTS.md
+  Copy-Item templates\daily_search_playbook.template.md daily_search_playbook.md
   Copy-Item templates\application_tracker.template.csv application_tracker.csv
   Copy-Item templates\resume_ATS.template.md resumes\YourName_CV1_Role_ATS.md
   ```
 - **macOS / Linux:**
   ```bash
   cp templates/AGENTS.template.md AGENTS.md
+  cp templates/daily_search_playbook.template.md daily_search_playbook.md
   cp templates/application_tracker.template.csv application_tracker.csv
   cp templates/resume_ATS.template.md resumes/YourName_CV1_Role_ATS.md
   ```
@@ -136,9 +138,9 @@ SETUP TASKS (DO NOT BREAK .gitignore OR COMMIT PERSONAL DATA):
    - Install dependencies from requirements.txt (`pip install -r requirements.txt`).
    - Check if the `gmail` CLI / Gmail MCP is installed and authenticated. If missing or unauthenticated, tell me the exact step to connect it and continue setting up all local files.
 2. Create my git-ignored local workspace files from templates/ and Daily_Job_Hunter_Setup_Guide.md:
-   - `AGENTS.md` (from `templates/AGENTS.template.md`, customized with my target band, Priority 1 ATS boards, live HTTP 200 check, and dedup rules)
+   - `AGENTS.md` (from `templates/AGENTS.template.md`, customized with my target band, Priority 1 ATS + custom `/careers` endpoint discovery, live HTTP 200 check, and dedup rules)
    - `profile_and_gap_analysis.md` (verified work timeline, strictly truthful skill inventory, strictly excluded tools list, callback gap analysis, and CV1-CV5 mapping)
-   - `daily_search_playbook.md` (70/20/10 channel strategy, tailored ATS Boolean queries, daily routine, and anti-scam rules)
+   - `daily_search_playbook.md` (from `templates/daily_search_playbook.template.md`, customized with 90/10 Priority-1 channel strategy, tailored ATS Boolean queries, daily routine, and anti-scam rules)
    - `application_tracker.csv` (from `templates/application_tracker.template.csv`) and `application_tracker.md`
 3. Author 3-5 single-column, 1-page-fit Markdown resumes in `resumes/<MyName>_CV1_<Role>_ATS.md` using `templates/resume_ATS.template.md` as structural reference, then run `python resumes/export_resumes.py` and verify every generated PDF renders to 1 page.
 4. Safety verification:
@@ -175,6 +177,7 @@ The workflow and scripts work anywhere with minor tool substitutions:
 └── templates/
     ├── AGENTS.template.md                 # Starter workspace rules & experience fit gate
     ├── application_tracker.template.csv   # 13-column CSV tracker header
+    ├── daily_search_playbook.template.md  # Starter 90/10 ATS search & daily routine playbook
     └── resume_ATS.template.md             # Sample single-column ATS Markdown resume
 ```
 
@@ -186,4 +189,5 @@ The workflow and scripts work anywhere with minor tool substitutions:
 - **Zero-Fabrication Rule:** Never claim unverified tools from your `Strictly Excluded` list in resumes or emails.
 - **DNS MX Pre-Check:** Always verify outbound domains with `nslookup -type=mx <domain> 8.8.8.8` before drafting to catch typos and dead domains.
 - **Zero-Fee Anti-Scam Rule:** Reject unpaid traps or consultancies asking for registration/training fees or deposits.
-- **PII Protection:** `.gitignore` prevents personal profiles, playbooks, trackers, briefings, `AGENTS.md`, and generated `resumes/*.pdf|*.docx|*_ATS.md` from being tracked by Git.
+- **PII Protection:** `.gitignore` prevents personal profiles, playbooks, trackers, briefings, `AGENTS.md`, filtered PDF exports, and generated `resumes/*.pdf|*.docx|*_ATS.md` from being tracked by Git.
+- **Batch Follow-Up & Bounce Hygiene:** Always check `from:mailer-daemon` before and after follow-up runs, skip closed/rejected/bounced threads, and pass `--default-style ""` on `gmail mutate reply` batches to avoid unnecessary Sent-mail lookups triggering Gmail API query-cost limits (`403`).

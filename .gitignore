@@ -3,19 +3,22 @@ AGENTS.md
 profile_and_gap_analysis.md
 daily_search_playbook.md
 
-# Job trackers, reports, and daily briefings
+# Job trackers, reports, filtered PDFs, and daily briefings
 application_tracker.csv
 application_tracker.md
 daily_briefing_*.md
 jobs_report_*.md
+*_Filtered_*.pdf
+Daily_Job_Hunter_Setup_Guide.pdf
 
 # Personal authored resumes & generated binaries (keep exporter script tracked)
 resumes/*.pdf
 resumes/*.docx
 resumes/*_ATS.md
 
-# Temporary files & Python artifacts
+# Temporary files, scratch outputs & Python artifacts
 _tmp_*
+scratch/
 __pycache__/
 *.py[cod]
 *.log
